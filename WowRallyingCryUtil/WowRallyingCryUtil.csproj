@@ -10,6 +10,12 @@
 
   <ItemGroup>
     <PackageReference Include="NAudio" Version="2.2.1" />
+    <None Update="README.md" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="..\WowRallyingCryUtilAddon\**\*">
+      <Link>WowRallyingCryUtilAddon\%(RecursiveDir)%(Filename)%(Extension)</Link>
+      <TargetPath>WowRallyingCryUtilAddon\%(RecursiveDir)%(Filename)%(Extension)</TargetPath>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
   </ItemGroup>
 
 </Project>
