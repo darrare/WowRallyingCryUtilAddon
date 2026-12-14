@@ -4,6 +4,9 @@ using NAudio.Wave;
 
 namespace WowRallyingCryUtil;
 
+/// <summary>
+/// Captures system playback audio and detects the addon's repeated signal tone sequence.
+/// </summary>
 internal sealed class AddonSoundListener : Component
 {
     private static readonly int[] SignalFrequencies = [620, 880, 1130, 1470, 1810, 2270, 620, 880, 1130, 1470, 1810, 2270];
@@ -19,11 +22,16 @@ internal sealed class AddonSoundListener : Component
     private int _lastCandidate = -1;
     private int _isArmed;
 
+    /// <summary>Raised after the complete addon signal tone sequence is detected while armed.</summary>
     public event EventHandler? SignalDetected;
+
+    /// <summary>Raised when audio capture stops because of an error.</summary>
     public event Action<Exception>? CaptureFailed;
 
+    /// <summary>Gets whether system playback audio is currently being monitored.</summary>
     public bool IsMonitoring => _capture is not null;
 
+    /// <summary>Gets or sets whether detecting the complete signal sequence raises <see cref="SignalDetected"/>.</summary>
     [Browsable(false)]
     [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
     public bool IsArmed
@@ -40,10 +48,13 @@ internal sealed class AddonSoundListener : Component
         }
     }
 
+    /// <summary>Gets the strongest measured signal-tone energy ratio from the latest audio window.</summary>
     [Browsable(false)]
     [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
     public double LastToneEnergyRatio => Volatile.Read(ref _lastToneEnergyRatio);
 
+    /// <summary>Gets or sets the minimum tone energy ratio accepted as a signal tone.</summary>
+    /// <exception cref="ArgumentOutOfRangeException">The value is not finite or is outside the range (0, 1].</exception>
     [Browsable(false)]
     [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
     public double MinimumToneEnergyRatio
@@ -60,6 +71,8 @@ internal sealed class AddonSoundListener : Component
         }
     }
 
+    /// <summary>Starts monitoring the Windows default playback device.</summary>
+    /// <exception cref="NotSupportedException">The playback device uses an unsupported audio format.</exception>
     public void Start()
     {
         if (_capture is not null)
@@ -105,6 +118,7 @@ internal sealed class AddonSoundListener : Component
         }
     }
 
+    /// <summary>Stops monitoring and disarms signal detection.</summary>
     public void Stop()
     {
         var capture = _capture;

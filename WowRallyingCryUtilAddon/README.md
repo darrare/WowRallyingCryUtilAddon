@@ -9,9 +9,9 @@ The addon listens for `UNIT_AURA` updates on the player and compares added or re
 
 ## Use the listener
 
-1. Run the C# app and click **Listen for addon signal**.
+1. Run the Windows app and click **Enable WoW closing** only when you want the app to close the client after detecting the signal.
 2. Keep WoW audio enabled on the Windows default playback device.
-3. In WoW, use `/wrctest` to verify the sound bridge. If WoW is running, detection closes its client.
+3. In WoW, use `/wrctest` to verify the sound bridge. If closing is enabled and WoW is running, the test signal closes the client.
 
 ## Test aura detection and slash commands
 

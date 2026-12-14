@@ -2,7 +2,10 @@ using System.Diagnostics;
 
 namespace WowRallyingCryUtil
 {
-    public partial class Form1 : Form
+    /// <summary>
+    /// Monitors the WoW addon signal and optionally closes the detected WoW client.
+    /// </summary>
+    public partial class MainForm : Form
     {
         private static readonly string[] WowProcessNames = ["Wow", "Wow-64", "WowClassic", "WowClassicT"];
 
@@ -11,7 +14,8 @@ namespace WowRallyingCryUtil
         private readonly AddonSoundListener _soundListener = new();
         private bool _handlingSoundSignal;
 
-        public Form1()
+        /// <summary>Initializes the user interface and starts audio and WoW process monitoring.</summary>
+        public MainForm()
         {
             InitializeComponent();
             components.Add(_processTimer);

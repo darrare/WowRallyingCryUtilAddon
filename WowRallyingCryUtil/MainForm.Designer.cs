@@ -1,6 +1,6 @@
 ﻿namespace WowRallyingCryUtil
 {
-    partial class Form1
+    partial class MainForm
     {
         /// <summary>
         ///  Required designer variable.
@@ -37,7 +37,7 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form1));
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MainForm));
             layout = new TableLayoutPanel();
             descriptionLabel = new Label();
             soundListenButton = new Button();
@@ -164,15 +164,15 @@
             processStatusLabel.TabIndex = 11;
             processStatusLabel.Text = "Checking for WoW...";
             // 
-            // Form1
+            // MainForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(650, 270);
             Controls.Add(layout);
             MinimumSize = new Size(580, 305);
-            Name = "Form1";
-            Text = "WoW Sound Watcher";
+            Name = "MainForm";
+            Text = "WoW Rallying Cry Util";
             ((System.ComponentModel.ISupportInitialize)toneThresholdInput).EndInit();
             layout.ResumeLayout(false);
             layout.PerformLayout();
