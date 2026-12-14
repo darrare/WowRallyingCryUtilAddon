@@ -1,0 +1,14 @@
+# Normalize text files across platforms.
+* text=auto
+
+# Source and project files
+*.cs diff=csharp
+*.lua text
+*.toc text
+*.csproj text
+*.slnx text
+*.md text
+*.resx text
+
+# Addon audio is binary and must not be line-ending converted.
+*.wav binary
