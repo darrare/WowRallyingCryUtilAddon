@@ -1,0 +1,5 @@
+## Interface: 16001
+## Title: WoW Rallying Cry Util
+## Notes: Plays a distinctive signal when the configured player buff is active.
+## Author: Darrare
+WowRallyingCryUtilAddon.lua
